@@ -19,6 +19,19 @@ DEVICE_PACKAGE_OVERLAYS := device/htc/dream/overlay
 PRODUCT_PACKAGES := \
     sensors.trout
 
+# The kernel
+PRODUCT_COPY_FILES += \
+    device/htc/dream/wlan.ko:system/lib/modules/wlan.ko
+
+ifeq ($(TARGET_PREBUILT_KERNEL),)
+LOCAL_KERNEL := device/htc/dream/kernel
+else
+LOCAL_KERNEL := $(TARGET_PREBUILT_KERNEL)
+endif
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_KERNEL):kernel
+
 # proprietary side of the device
 $(call inherit-product-if-exists, vendor/htc/dream/device_dream-vendor.mk)
 
